@@ -1,0 +1,97 @@
+{
+  "short_name": "Academic Engine",
+  "name": "Academic Optimization Engine",
+  "description": "A comprehensive academic management system for students, faculty, and administrators.",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "64x64 32x32",
+      "type": "image/x-icon"
+    },
+    {
+      "src": "logo192.png",
+      "type": "image/png",
+      "sizes": "192x192"
+    },
+    {
+      "src": "logo512.png",
+      "type": "image/png",
+      "sizes": "512x512"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#800020",
+  "background_color": "#ffffff",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "en",
+  "categories": ["education", "productivity"],
+  "shortcuts": [
+    {
+      "name": "Dashboard",
+      "short_name": "Dashboard",
+      "description": "View academic dashboard",
+      "url": "/",
+      "icons": [{ "src": "/icons/dashboard.svg", "type": "image/svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Courses",
+      "short_name": "Courses",
+      "description": "Manage academic courses",
+      "url": "/courses",
+      "icons": [{ "src": "/icons/courses.svg", "type": "image/svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Attendance",
+      "short_name": "Attendance",
+      "description": "Track student attendance",
+      "url": "/attendance",
+      "icons": [{ "src": "/icons/attendance.svg", "type": "image/svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Faculty",
+      "short_name": "Faculty",
+      "description": "Manage faculty members",
+      "url": "/faculty",
+      "icons": [{ "src": "/icons/faculty.svg", "type": "image/svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Rooms",
+      "short_name": "Rooms",
+      "description": "Manage classroom allocation",
+      "url": "/rooms",
+      "icons": [{ "src": "/icons/rooms.svg", "type": "image/svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Schedule",
+      "short_name": "Schedule",
+      "description": "View class schedules",
+      "url": "/schedule",
+      "icons": [{ "src": "/icons/schedule.svg", "type": "image/svg", "sizes": "192x192" }]
+    },
+    {
+      "name": "Notifications",
+      "short_name": "Notifications",
+      "description": "View system notifications",
+      "url": "/notifications",
+      "icons": [{ "src": "/icons/notifications.svg", "type": "image/svg", "sizes": "192x192" }]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "/screenshots/dashboard.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Dashboard Overview"
+    },
+    {
+      "src": "/screenshots/mobile-dashboard.png",
+      "sizes": "375x812",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Mobile Dashboard"
+    }
+  ]
+}

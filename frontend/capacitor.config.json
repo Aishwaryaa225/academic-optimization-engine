@@ -1,0 +1,15 @@
+{
+    "appId": "com.academic.engine",
+    "appName": "Academic Engine",
+    "webDir": "build",
+    "server": {
+        "androidScheme": "https"
+    },
+    "plugins": {
+        "SplashScreen": {
+            "launchShowDuration": 2000,
+            "backgroundColor": "#800020",
+            "showSpinner": false
+        }
+    }
+}

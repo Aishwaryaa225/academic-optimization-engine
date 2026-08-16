@@ -174,7 +174,7 @@ Developed using **Agile methodology** with 5 iterative phases:
 ## Getting Started
 
 ### Prerequisites
-- Node.js v16 or higher
+- Node.js v18 or higher
 - npm
 
 ### 1. Install Dependencies
@@ -200,8 +200,111 @@ npm start
 ```
 Frontend runs on **http://localhost:3000**
 
-> If port 5000 is already in use, run:
+> If port 5000 is already in use:
 > `for /f "tokens=5" %a in ('netstat -ano ^| findstr :5000') do taskkill /PID %a /F`
+
+---
+
+## Deployment Guide (Render.com)
+
+The project includes a `render.yaml` file for one-click deployment. Follow these steps:
+
+### Step 1 — Push to GitHub
+
+```bash
+cd C:\Users\lenove\Desktop\academic-optimization-engine
+git init
+git add .
+git commit -m "Initial commit — Academic Optimization Engine"
+git remote add origin https://github.com/YOUR_USERNAME/academic-optimization-engine.git
+git push -u origin main
+```
+
+### Step 2 — Deploy Backend on Render
+
+1. Go to **https://render.com** → Sign up / Log in
+2. Click **New** → **Web Service**
+3. Connect your GitHub repo
+4. Configure:
+   - **Name:** `academic-engine-backend`
+   - **Root Directory:** `backend`
+   - **Runtime:** `Node`
+   - **Build Command:** `npm install`
+   - **Start Command:** `node server.js`
+5. Add **Environment Variables:**
+
+   | Key | Value |
+   |---|---|
+   | `NODE_ENV` | `production` |
+   | `PORT` | `5000` |
+   | `JWT_SECRET` | *(generate a long random string)* |
+   | `CLIENT_URL` | *(your frontend URL — fill in after Step 3)* |
+
+6. Add a **Disk** (for SQLite persistence):
+   - **Name:** `sqlite-data`
+   - **Mount Path:** `/app/data`
+   - **Size:** 1 GB
+7. Click **Deploy**
+8. Copy the backend URL (e.g. `https://academic-engine-backend.onrender.com`)
+
+### Step 3 — Deploy Frontend on Render
+
+1. Click **New** → **Static Site**
+2. Connect the same GitHub repo
+3. Configure:
+   - **Name:** `academic-engine-frontend`
+   - **Root Directory:** `frontend`
+   - **Build Command:** `npm install && npm run build`
+   - **Publish Directory:** `build`
+4. Add **Environment Variable:**
+
+   | Key | Value |
+   |---|---|
+   | `REACT_APP_API_URL` | `https://academic-engine-backend.onrender.com` |
+
+5. Add a **Rewrite Rule:**
+   - **Source:** `/*`
+   - **Destination:** `/index.html`
+   - **Action:** Rewrite *(for React Router to work)*
+6. Click **Deploy**
+7. Copy the frontend URL (e.g. `https://academic-engine-frontend.onrender.com`)
+
+### Step 4 — Update Backend CORS
+
+Go back to your backend service on Render → **Environment** tab:
+- Update `CLIENT_URL` to your frontend URL: `https://academic-engine-frontend.onrender.com`
+- Click **Save Changes** — backend will redeploy automatically
+
+### Step 5 — Verify Deployment
+
+1. Open your frontend URL in a browser
+2. Login with `admin@university.edu` / `admin123`
+3. The database auto-seeds on first start — all demo data will be available
+
+### Production Environment Variables Summary
+
+**Backend (Render Web Service):**
+```
+NODE_ENV=production
+PORT=5000
+JWT_SECRET=<generate with: node -e "console.log(require('crypto').randomBytes(64).toString('hex'))">
+CLIENT_URL=https://your-frontend.onrender.com
+FRONTEND_URL=https://your-frontend.onrender.com
+DB_PATH=/app/data/academic_engine.db
+```
+
+**Frontend (Render Static Site):**
+```
+REACT_APP_API_URL=https://your-backend.onrender.com
+```
+
+### Important Notes for Production
+
+- **SQLite disk:** Render's free tier includes a persistent disk — the database survives restarts
+- **Cold starts:** Free tier services sleep after 15 minutes of inactivity. First request after sleep takes ~30 seconds
+- **JWT_SECRET:** Never use the default value in production — generate a strong random string
+- **HTTPS:** Render provides free SSL certificates automatically
+- **Auto-seed:** The database seeds automatically on first startup — no manual seed step needed
 
 ---
 

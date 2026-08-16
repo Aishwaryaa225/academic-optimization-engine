@@ -1,0 +1,11 @@
+{
+    "name": "academic-optimization-engine",
+    "version": "1.0.0",
+    "description": "Academic Optimization Engine — full stack",
+    "scripts": {
+        "start": "node backend/server.js",
+        "dev:backend": "node backend/server.js",
+        "build": "cd frontend && npm run build",
+        "seed": "node backend/utils/seedAll.js"
+    }
+}

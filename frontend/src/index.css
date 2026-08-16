@@ -1,0 +1,352 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+/* Academic Optimization Engine - Maroon & White Theme */
+
+:root {
+  --primary-maroon: #800020;
+  --dark-maroon: #5C001A;
+  --light-maroon: #A52A2A;
+  --accent-gold: #D4AF37;
+  --pure-white: #FFFFFF;
+  --light-gray: #F8F9FA;
+  --medium-gray: #E5E7EB;
+  --dark-gray: #374151;
+  --text-dark: #1F2937;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, var(--pure-white) 0%, var(--light-gray) 100%);
+  color: var(--text-dark);
+  line-height: 1.6;
+  min-height: 100vh;
+  font-size: 15px;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--light-gray);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-maroon);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--dark-maroon);
+}
+
+/* Typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: 700;
+  color: var(--primary-maroon);
+  margin-bottom: 0.5rem;
+}
+
+h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--primary-maroon), var(--light-maroon));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+h2 {
+  font-size: 2rem;
+}
+
+h3 {
+  font-size: 1.75rem;
+}
+
+/* Buttons */
+.btn {
+  @apply px-6 py-3 rounded-lg font-semibold transition-all duration-200 transform hover:scale-105 focus:outline-none focus:ring-2;
+  font-family: 'Inter', inherit;
+  font-size: 0.9375rem;
+  letter-spacing: 0.01em;
+}
+
+.btn-primary {
+  @apply bg-gradient-to-r from-[#800020] to-[#A52A2A] text-white hover:from-[#5C001A] hover:to-[#800020] focus:ring-[#800020];
+}
+
+.btn-secondary {
+  @apply bg-white text-[#800020] border-2 border-[#800020] hover:bg-[#800020] hover:text-white focus:ring-[#800020];
+}
+
+.btn-accent {
+  @apply bg-gradient-to-r from-[#D4AF37] to-[#B8941F] text-white hover:from-[#B8941F] hover:to-[#9B7E2E] focus:ring-[#D4AF37];
+}
+
+/* Cards */
+.card {
+  @apply bg-white rounded-xl shadow-lg border border-[#E5E7EB] hover:shadow-xl transition-all duration-300;
+}
+
+.card-header {
+  @apply bg-gradient-to-r from-[#800020] to-[#A52A2A] text-white px-6 py-4 rounded-t-xl;
+}
+
+/* Ensure headings inside card headers stay white, not maroon */
+.card-header h1,
+.card-header h2,
+.card-header h3,
+.card-header h4,
+.card-header h5,
+.card-header h6 {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+  background: none !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+}
+
+/* Navigation */
+.navbar {
+  @apply bg-white shadow-lg border-b-4 border-[#800020];
+}
+
+.nav-link {
+  @apply text-[#374151] hover:text-[#800020] px-3 py-2 rounded-md transition-colors duration-200 font-medium;
+}
+
+.nav-link.active {
+  @apply bg-[#800020] text-white;
+}
+
+/* Sidebar */
+.sidebar {
+  @apply bg-gradient-to-b from-[#800020] to-[#5C001A] text-white;
+}
+
+.sidebar-item {
+  @apply px-4 py-3 hover:bg-[#A52A2A] transition-colors duration-200 cursor-pointer border-l-4 border-transparent hover:border-[#D4AF37];
+}
+
+.sidebar-item.active {
+  @apply bg-[#A52A2A] border-[#D4AF37];
+}
+
+/* Dashboard Stats */
+.stat-card {
+  @apply bg-white rounded-xl p-6 shadow-lg border-l-4 hover:shadow-xl transition-all duration-300;
+}
+
+.stat-card.primary {
+  @apply border-[#800020];
+}
+
+.stat-card.success {
+  @apply border-[#10B981];
+}
+
+.stat-card.warning {
+  @apply border-[#F59E0B];
+}
+
+.stat-card.danger {
+  @apply border-[#EF4444];
+}
+
+/* Forms */
+.form-input {
+  @apply w-full px-4 py-3 border-2 border-[#E5E7EB] rounded-lg focus:border-[#800020] focus:ring-2 focus:ring-[#800020] transition-colors duration-200;
+  font-family: 'Inter', inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: #111827;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.form-input::placeholder {
+  color: #9CA3AF;
+  opacity: 1;
+  font-style: normal;
+  font-weight: 400;
+}
+
+.form-label {
+  @apply block text-sm font-semibold text-[#374151] mb-2;
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+}
+
+/* Tables */
+.table {
+  @apply w-full bg-white rounded-xl shadow-lg overflow-hidden;
+}
+
+.table-header {
+  @apply bg-gradient-to-r from-[#800020] to-[#A52A2A] text-white;
+}
+
+/* Ensure headings inside table headers stay white */
+.table-header h1,
+.table-header h2,
+.table-header h3,
+.table-header h4,
+.table-header h5,
+.table-header h6 {
+  color: white !important;
+  -webkit-text-fill-color: white !important;
+  background: none !important;
+  background-clip: unset !important;
+  -webkit-background-clip: unset !important;
+}
+
+.table-row {
+  @apply border-b border-[#E5E7EB] hover:bg-[#F8F9FA] transition-colors duration-150;
+  font-size: 0.9375rem;
+  color: #111827;
+}
+
+.table-row:hover {
+  @apply bg-[#F8F9FA];
+}
+
+/* Loading Animation */
+.loading-spinner {
+  @apply animate-spin rounded-full border-4 border-t-[#800020] border-r-transparent border-b-transparent border-l-transparent;
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .sidebar {
+    @apply fixed inset-y-0 left-0 z-50 w-64 transform -translate-x-full;
+  }
+
+  .sidebar.open {
+    @apply translate-x-0;
+  }
+
+  h1 {
+    font-size: 1.75rem;
+  }
+
+  h2 {
+    font-size: 1.5rem;
+  }
+}
+
+/* Custom Components */
+.badge {
+  @apply px-2 py-1 text-xs font-semibold rounded-full;
+}
+
+.badge-success {
+  @apply bg-green-100 text-green-800;
+}
+
+.badge-warning {
+  @apply bg-yellow-100 text-yellow-800;
+}
+
+.badge-danger {
+  @apply bg-red-100 text-red-800;
+}
+
+.badge-primary {
+  @apply bg-[#800020] text-white;
+}
+
+/* Progress Bar */
+.progress-bar {
+  @apply w-full bg-gray-200 rounded-full h-2;
+}
+
+.progress-fill {
+  @apply bg-gradient-to-r from-[#800020] to-[#A52A2A] h-2 rounded-full transition-all duration-500;
+}
+
+/* Modal */
+.modal-overlay {
+  @apply fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50;
+}
+
+.modal-content {
+  @apply bg-white rounded-2xl shadow-2xl max-w-md w-full mx-4 animate-fade-in;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Toast Notifications */
+.toast {
+  @apply fixed top-4 right-4 bg-white rounded-lg shadow-xl p-4 min-w-[300px] animate-slide-in z-50;
+}
+
+.toast.success {
+  @apply border-l-4 border-green-500;
+}
+
+.toast.error {
+  @apply border-l-4 border-red-500;
+}
+
+.toast.warning {
+  @apply border-l-4 border-yellow-500;
+}
+
+/* Academic Theme Specific */
+.academic-pattern {
+  background-image:
+    repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(128, 0, 32, 0.05) 35px, rgba(128, 0, 32, 0.05) 70px),
+    linear-gradient(135deg, var(--pure-white) 0%, var(--light-gray) 100%);
+}

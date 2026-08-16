@@ -1,0 +1,101 @@
+/* Mobile-First CSS Optimizations */
+
+/* Base mobile styles */
+* {
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -ms-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+/* Touch-friendly interactions */
+.btn {
+  min-height: 44px; /* iOS touch target */
+  padding: 12px 16px;
+  font-size: 16px;
+}
+
+.card {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Mobile navigation */
+@media (max-width: 768px) {
+  .main-content {
+    padding-bottom: 60px; /* Space for mobile nav */
+  }
+  
+  .mobile-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border-top: 1px solid #e5e7eb;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+    z-index: 50;
+  }
+  
+  .mobile-nav-item {
+    flex: 1;
+    padding: 8px 12px;
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    text-decoration: none;
+  }
+  
+  .mobile-nav-item.active {
+    color: #800020;
+    border-bottom: 2px solid #800020;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .card {
+    margin: 8px;
+  }
+  
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Mobile forms */
+@media (max-width: 768px) {
+  .form-input {
+    font-size: 16px;
+    padding: 12px;
+    min-height: 44px;
+  }
+  
+  .modal-content {
+    margin: 16px;
+    max-width: calc(100% - 32px);
+    max-height: calc(100vh - 64px);
+  }
+}
+
+/* Performance optimizations */
+.card, .modal-content {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+}
+
+/* Loading states */
+.loading {
+  -webkit-appearance: none;
+  border: none;
+  background: transparent;
+}
