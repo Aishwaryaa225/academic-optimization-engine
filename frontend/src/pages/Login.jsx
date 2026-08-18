@@ -1,15 +1,35 @@
 import React, { useContext, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AuthContext } from '../context/AuthContext';
+import api from '../services/api';
 import { GraduationCap, LogIn, UserPlus } from 'lucide-react';
+
+const DEPARTMENTS = [
+  'Computer Science', 'Mathematics', 'Physics', 'English Literature',
+  'Chemistry', 'Biology', 'Business Administration', 'Administration'
+];
+
+const checkPassword = (pw, role = 'student') => {
+  if (role === 'parent') {
+    return [{ ok: pw.length >= 6, msg: 'At least 6 characters' }];
+  }
+  return [
+    { ok: pw.length >= 8, msg: 'At least 8 characters' },
+    { ok: /[A-Z]/.test(pw), msg: '1 uppercase letter' },
+    { ok: /[0-9]/.test(pw), msg: '1 number' },
+  ];
+};
 
 const Login = () => {
   const [mode, setMode] = useState('login');
+  const [regData, setRegData] = useState({ name: '', email: '', password: '', confirmPassword: '', role: 'student', department: '', semester: '1', roll_number: '', child_roll: '' });
+  const [loading, setLoading] = useState(false);
   const { login } = useContext(AuthContext);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
+    setLoading(true);
     const formData = new FormData(e.target);
     const email = formData.get('email');
     const password = formData.get('password');
@@ -19,10 +39,12 @@ const Login = () => {
     const universityRoles = ['admin', 'faculty', 'student'];
     if (universityRoles.includes(role) && !email.toLowerCase().endsWith('@university.edu')) {
       alert('University accounts must use a @university.edu email address.');
+      setLoading(false);
       return;
     }
     if (role === 'parent' && email.toLowerCase().endsWith('@university.edu')) {
       alert('Parent accounts must use a personal email (not @university.edu).');
+      setLoading(false);
       return;
     }
     try {
@@ -38,6 +60,84 @@ const Login = () => {
       } else {
         alert(err.message || 'Login failed. Please try again.');
       }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    const formData = new FormData(e.target);
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const password = formData.get('password');
+    const confirmPassword = formData.get('confirmPassword');
+    const role = formData.get('role');
+    const department = formData.get('department');
+    const semester = formData.get('semester');
+    const rollNumber = formData.get('roll_number');
+
+    if (!name.trim()) {
+      alert('Full name is required.');
+      setLoading(false);
+      return;
+    }
+
+    const universityRoles = ['admin', 'faculty', 'student'];
+    if (universityRoles.includes(role) && !email.toLowerCase().endsWith('@university.edu')) {
+      alert('University accounts must use a @university.edu email address.');
+      setLoading(false);
+      return;
+    }
+    if (role === 'parent' && email.toLowerCase().endsWith('@university.edu')) {
+      alert('Parent accounts must use a personal email address (not @university.edu).');
+      setLoading(false);
+      return;
+    }
+
+    if (role === 'student' && !rollNumber.trim()) {
+      alert('Roll number is required for students.');
+      setLoading(false);
+      return;
+    }
+
+    const pwRules = checkPassword(password, role);
+    const failed = pwRules.find(r => !r.ok);
+    if (failed) {
+      alert('Password: ' + failed.msg);
+      setLoading(false);
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      alert('Passwords do not match.');
+      setLoading(false);
+      return;
+    }
+
+    try {
+      const regRes = await api.post('/api/auth/register', {
+        name: name.trim(),
+        email: email.trim().toLowerCase(),
+        password,
+        role,
+        department: department || null,
+        semester: role === 'student' ? parseInt(semester) : null,
+        rollNumber: rollNumber || null,
+      });
+
+      alert('Account created! Please sign in.');
+      setMode('login');
+    } catch (err) {
+      if (err.isOffline) {
+        alert('⚠️ Backend server is not running. Start it with: cd backend && node server.js');
+      } else {
+        const msg = err.response?.data?.error || err.response?.data?.message || 'Registration failed. Please try again.';
+        alert(msg);
+      }
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -127,13 +227,13 @@ const Login = () => {
                     {[1, 2, 3, 4, 5, 6, 7, 8].map(s => <option key={s} value={String(s)}>Sem {s}</option>)}
                   </select>
                 </div>
-                <button type="submit" style={{ width: '100%', padding: '12px', backgroundColor: '#800020', color: 'white', border: 'none', borderRadius: '6px', fontSize: '14px', fontWeight: '600', cursor: 'pointer' }}>
-                  Sign in
+                <button type="submit" disabled={loading} style={{ width: '100%', padding: '12px', backgroundColor: '#800020', color: 'white', border: 'none', borderRadius: '6px', fontSize: '14px', fontWeight: '600', cursor: loading ? 'not-allowed' : 'pointer' }}>
+                  {loading ? 'Signing in...' : 'Sign in'}
                 </button>
               </form>
             )}
             {mode === 'register' && (
-              <form onSubmit={(e) => { e.preventDefault(); alert('Registration functionality - please implement'); }} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+              <form onSubmit={handleRegister} style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div>
                   <label style={{ display: 'block', fontSize: '12px', marginBottom: '4px' }}>Full Name *</label>
                   <input name="name" type="text" required placeholder="e.g. Aishwarya Shetty" style={{ width: '100%', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '14px' }} />
@@ -154,14 +254,7 @@ const Login = () => {
                   <label style={{ display: 'block', fontSize: '12px', marginBottom: '4px' }}>Department</label>
                   <select name="department" style={{ width: '100%', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '14px' }}>
                     <option value="">Select Department</option>
-                    <option value="Computer Science">Computer Science</option>
-                    <option value="Mathematics">Mathematics</option>
-                    <option value="Physics">Physics</option>
-                    <option value="English Literature">English Literature</option>
-                    <option value="Chemistry">Chemistry</option>
-                    <option value="Biology">Biology</option>
-                    <option value="Business Administration">Business Administration</option>
-                    <option value="Administration">Administration</option>
+                    {DEPARTMENTS.map(d => <option key={d} value={d}>{d}</option>)}
                   </select>
                 </div>
                 <div>
@@ -182,8 +275,8 @@ const Login = () => {
                   <label style={{ display: 'block', fontSize: '12px', marginBottom: '4px' }}>Confirm Password *</label>
                   <input name="confirmPassword" type="password" required placeholder="Repeat password" style={{ width: '100%', padding: '8px', border: '1px solid #d1d5db', borderRadius: '6px', fontSize: '14px' }} />
                 </div>
-                <button type="submit" style={{ width: '100%', padding: '12px', backgroundColor: '#800020', color: 'white', border: 'none', borderRadius: '6px', fontSize: '14px', fontWeight: '600', cursor: 'pointer' }}>
-                  Create Account
+                <button type="submit" disabled={loading} style={{ width: '100%', padding: '12px', backgroundColor: '#800020', color: 'white', border: 'none', borderRadius: '6px', fontSize: '14px', fontWeight: '600', cursor: loading ? 'not-allowed' : 'pointer' }}>
+                  {loading ? 'Creating account...' : 'Create Account'}
                 </button>
                 <div style={{ textAlign: 'center', paddingTop: '8px' }}>
                   <span style={{ fontSize: '12px', color: '#6b7280' }}>Already have an account? </span>
